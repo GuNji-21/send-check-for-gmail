@@ -23,6 +23,11 @@ export const SELECTORS = {
   subject: 'input[name="subjectbox"]',
   /** 送信元アドレスを持つ隠し項目 */
   from: 'input[name="from"]',
+  /**
+   * 返信・転送の作成画面の左に出る、送信者（自分）のアイコン。アドレスは jid。
+   * Google Workspace のアカウントの返信では、送信元の隠し項目が空のことがあるため、その代わりに使う
+   */
+  fromAvatar: 'img.ajn[jid]',
   /** 本文の編集欄 */
   body: '[g_editable="true"][contenteditable="true"]',
   /** 本文の中の引用部分（返信・転送時の過去メール） */

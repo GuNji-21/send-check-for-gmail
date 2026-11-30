@@ -151,10 +151,35 @@ function readRecipients(compose: HTMLElement): Recipient[] {
   return recipients;
 }
 
+/** アドレスだけからなる文字列か */
+const WHOLE_ADDRESS = /^[^\s<>,;"'@]+@[^\s<>,;"'@]+\.[^\s<>,;"'@]+$/;
+
+/**
+ * ページのタイトルから、ログイン中のアカウントのアドレスを読む。
+ * タイトルは「受信トレイ (1) - アドレス - Gmail」「件名 - アドレス - 組織名 メール」の形
+ * （区切りは「 - 」）。件名に「 - 」やアドレスが入ることがあるため、先頭の区切りは使わず、
+ * 後ろから見て最初に、区切り全体がアドレスになっているものを使う。
+ */
+export function accountAddressFromTitle(title: string): string | undefined {
+  const parts = title.split(' - ').slice(1);
+  for (let i = parts.length - 1; i >= 0; i -= 1) {
+    const part = parts[i]?.trim() ?? '';
+    if (WHOLE_ADDRESS.test(part)) return part;
+  }
+  return undefined;
+}
+
 function readFromAddress(compose: HTMLElement): string {
   const fromInput = compose.querySelector<HTMLInputElement>(SELECTORS.from);
   const value = fromInput?.value.trim() ?? '';
-  const address = extractAddresses(value)[0];
+  // Google Workspace のアカウントでは、隠し項目が空のことがある（返信・新規作成とも）。
+  // その場合は、作成画面にある送信者（自分）のアイコンのアドレス（返信・転送）を使い、
+  // それも無ければ、ページのタイトルにあるログイン中のアカウントのアドレスを使う
+  const avatar = compose.querySelector(SELECTORS.fromAvatar)?.getAttribute('jid')?.trim() ?? '';
+  const address =
+    extractAddresses(value)[0] ??
+    extractAddresses(avatar)[0] ??
+    accountAddressFromTitle(compose.ownerDocument.title);
   if (address === undefined) throw new GmailStructureError('from address');
   return address;
 }

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { listFixtureFiles, readFixture } from '../../scripts/lib/fixture-files.mjs';
 import {
   GmailStructureError,
+  accountAddressFromTitle,
   activateElement,
   findComposeOf,
   findComposeWindows,
@@ -50,6 +51,7 @@ function subjectInput(compose: HTMLElement): HTMLInputElement {
 
 beforeEach(() => {
   document.body.innerHTML = '';
+  document.title = '';
 });
 
 describe('すべての作成画面のフィクスチャ', () => {
@@ -247,6 +249,40 @@ describe('readComposeSnapshot', () => {
     });
   });
 
+  describe('送信元の隠し項目が空の場合（Google Workspace の返信で起きる）', () => {
+    it.each(['reply-inline.ja.20261120.html', 'reply-all.ja.20261120.html'])(
+      '%s：送信者のアイコンのアドレスを使う',
+      (name) => {
+        const compose = load(name);
+        query(compose, 'input[name="from"]').setAttribute('value', '');
+        query(compose, 'img.ajn[jid]').setAttribute('jid', 'me@workspace.example');
+        expect(readComposeSnapshot(compose, AT).fromAddress).toBe('me@workspace.example');
+      },
+    );
+
+    it('新規作成で送信者のアイコンも無ければ、ページのタイトルのアドレスを使う', () => {
+      const compose = load('compose-new.ja.20261119.html');
+      query(compose, 'input[name="from"]').setAttribute('value', '');
+      document.title = '受信トレイ (1) - me@workspace.example - Example Inc. メール';
+      expect(readComposeSnapshot(compose, AT).fromAddress).toBe('me@workspace.example');
+    });
+
+    it('返信では、ページのタイトルより送信者のアイコンを優先する', () => {
+      const compose = load('reply-inline.ja.20261120.html');
+      query(compose, 'input[name="from"]').setAttribute('value', '');
+      query(compose, 'img.ajn[jid]').setAttribute('jid', 'me@workspace.example');
+      document.title = '件名 - other@workspace.example - Gmail';
+      expect(readComposeSnapshot(compose, AT).fromAddress).toBe('me@workspace.example');
+    });
+
+    it('隠し項目に値があれば、そちらを使う', () => {
+      const compose = load('reply-inline.ja.20261120.html');
+      query(compose, 'input[name="from"]').setAttribute('value', 'Me <me@company9.example>');
+      query(compose, 'img.ajn[jid]').setAttribute('jid', 'other@workspace.example');
+      expect(readComposeSnapshot(compose, AT).fromAddress).toBe('me@company9.example');
+    });
+  });
+
   describe('要素が見つからない場合は例外を投げる（送信を止めるため）', () => {
     const cases: readonly (readonly [string, string])[] = [
       ['送信元', 'input[name="from"]'],
@@ -267,6 +303,13 @@ describe('readComposeSnapshot', () => {
       expect(() => readComposeSnapshot(compose, AT)).toThrow(GmailStructureError);
     });
 
+    it('送信元の値が空で、送信者のアイコンも無い（返信）', () => {
+      const compose = load('reply-inline.ja.20261120.html');
+      query(compose, 'input[name="from"]').setAttribute('value', '');
+      query(compose, 'img.ajn[jid]').remove();
+      expect(() => readComposeSnapshot(compose, AT)).toThrow(GmailStructureError);
+    });
+
     it('添付ファイル名', () => {
       const compose = load('compose-new--attachment.ja.20261120.html');
       query(compose, '.dL .vI').remove();
@@ -278,6 +321,27 @@ describe('readComposeSnapshot', () => {
       findSendButton(compose).remove();
       expect(() => findSendButton(compose)).toThrow(GmailStructureError);
     });
+  });
+});
+
+describe('accountAddressFromTitle', () => {
+  it.each([
+    ['受信トレイ (1) - me@workspace.example - Example Inc. メール', 'me@workspace.example'],
+    ['受信トレイ - me@example.com - Gmail', 'me@example.com'],
+    // 件名に「 - 」やアドレスが入っていても、アカウントのアドレスを読む
+    ['ご連絡 - a@example.org - 確認 - me@example.com - Gmail', 'me@example.com'],
+  ])('%s', (title, expected) => {
+    expect(accountAddressFromTitle(title)).toBe(expected);
+  });
+
+  it.each([
+    ['Gmail'],
+    [''],
+    // 先頭（件名やラベル）だけにアドレスがある場合は使わない
+    ['a@example.org - Gmail'],
+    ['受信トレイ - 山田 <me@example.com> - Gmail'],
+  ])('アドレスが読めない：%s', (title) => {
+    expect(accountAddressFromTitle(title)).toBeUndefined();
   });
 });
 
