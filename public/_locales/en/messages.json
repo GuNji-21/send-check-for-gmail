@@ -396,7 +396,7 @@
     "description": "台帳の画面・会社名検索のポップアップの文言（manageFailed）"
   },
   "manageFilter": {
-    "message": "Filter (company, name, address)",
+    "message": "Filter (company, name, address, phone)",
     "description": "台帳の画面・会社名検索のポップアップの文言（manageFilter）"
   },
   "manageCount": {
@@ -560,7 +560,7 @@
     "description": "台帳の画面・会社名検索のポップアップの文言（popupTitle）"
   },
   "popupPlaceholder": {
-    "message": "Company, domain, name or address",
+    "message": "Company, domain, name, address or phone",
     "description": "台帳の画面・会社名検索のポップアップの文言（popupPlaceholder）"
   },
   "popupHint": {

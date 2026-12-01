@@ -396,7 +396,7 @@
     "description": "台帳の画面・会社名検索のポップアップの文言（manageFailed）"
   },
   "manageFilter": {
-    "message": "絞り込み（会社名・氏名・アドレス）",
+    "message": "絞り込み（会社名・氏名・アドレス・電話番号）",
     "description": "台帳の画面・会社名検索のポップアップの文言（manageFilter）"
   },
   "manageCount": {
@@ -560,7 +560,7 @@
     "description": "台帳の画面・会社名検索のポップアップの文言（popupTitle）"
   },
   "popupPlaceholder": {
-    "message": "会社名・ドメイン・氏名・アドレス",
+    "message": "会社名・ドメイン・氏名・アドレス・電話番号",
     "description": "台帳の画面・会社名検索のポップアップの文言（popupPlaceholder）"
   },
   "popupHint": {
