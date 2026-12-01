@@ -1,7 +1,7 @@
 /**
  * 台帳の閲覧・検索・編集（フェーズ2c）の、純粋な処理の部分。
  *
- * - 連絡先を会社ごとにまとめる（会社 → ドメイン → 人物）
+ * - 連絡先を会社ごとにまとめる（会社 → ドメイン → 人物）。台帳の画面の区切り（groupLedger）も同じ決まり
  * - 会社名・ドメイン・氏名などで検索する
  * - 利用者による編集（氏名、会社名、部署・役職、電話番号）と削除を台帳に反映する
  *
@@ -182,6 +182,93 @@ export function buildDirectory(
         .map(([label]) => label),
     }))
     .sort((a, b) => a.label.localeCompare(b.label, 'ja'));
+}
+
+/** 台帳の画面の、会社ごとの区切り1つ */
+export interface LedgerGroup {
+  /** 区切りの識別子（会社名があれば name:、無ければ key:ドメイン、フリーメールは freemail） */
+  readonly id: string;
+  readonly kind: 'named' | 'domain' | 'freemail';
+  /** 会社名（kind が named のとき）。domain のときはドメイン、freemail のときは空文字 */
+  readonly label: string;
+  /** 会社名をドメインから得ている（連絡先ごとの会社名を持たない）連絡先のドメイン。会社名の登録欄を出す */
+  readonly domains: readonly string[];
+  readonly contacts: readonly ContactRecord[];
+}
+
+/** フリーメールの相手をまとめる区切りの識別子 */
+export const FREEMAIL_GROUP_ID = 'freemail';
+
+/** 連絡先が入る区切りの識別子（groupLedger と同じ決まり） */
+export function groupIdOf(
+  contact: ContactRecord,
+  companies: ReadonlyMap<string, CompanyRecord>,
+): string {
+  const name = companyNameOf(contact, companies);
+  if (name !== undefined) return `name:${companySearchKey(name)}`;
+  return contact.companyKey.includes('@') ? FREEMAIL_GROUP_ID : `key:${contact.companyKey}`;
+}
+
+/**
+ * 台帳の画面のために、連絡先を会社ごとに区切る（会社名が同じなら、ドメインが違っても1つの区切り）。
+ * 区切りの並びと区切りの中の並びは、渡した連絡先の順のまま（最初に出てきた順）。
+ * 会社名の無いフリーメールの相手は、1つの区切りにまとめる。
+ */
+export function groupLedger(
+  contacts: readonly ContactRecord[],
+  companies: ReadonlyMap<string, CompanyRecord>,
+): LedgerGroup[] {
+  const groups = new Map<
+    string,
+    { kind: LedgerGroup['kind']; label: string; domains: Set<string>; contacts: ContactRecord[] }
+  >();
+  for (const contact of contacts) {
+    const id = groupIdOf(contact, companies);
+    let group = groups.get(id);
+    if (group === undefined) {
+      const kind = id.startsWith('name:')
+        ? 'named'
+        : id === FREEMAIL_GROUP_ID
+          ? 'freemail'
+          : 'domain';
+      const label =
+        kind === 'named'
+          ? (companyNameOf(contact, companies) ?? '')
+          : kind === 'domain'
+            ? contact.companyKey
+            : '';
+      group = { kind, label, domains: new Set(), contacts: [] };
+      groups.set(id, group);
+    }
+    const ownName = contact.companyName !== undefined && contact.companyName !== '';
+    if (!ownName && !contact.companyKey.includes('@')) group.domains.add(contact.companyKey);
+    group.contacts.push(contact);
+  }
+  return [...groups].map(([id, group]) => ({
+    id,
+    kind: group.kind,
+    label: group.label,
+    domains: [...group.domains].sort(),
+    contacts: group.contacts,
+  }));
+}
+
+/** 移動先に選べる会社名の一覧（ドメインに付けた会社名と、連絡先ごとの会社名。表記の同じものは1つ） */
+export function companyChoices(
+  contacts: readonly ContactRecord[],
+  companies: readonly CompanyRecord[],
+): string[] {
+  const byKey = new Map<string, string>();
+  const names = [
+    ...companies.map((company) => company.name),
+    ...contacts.map((contact) => contact.companyName),
+  ];
+  for (const name of names) {
+    if (name === undefined || name === '') continue;
+    const key = companySearchKey(name);
+    if (!byKey.has(key)) byKey.set(key, name);
+  }
+  return [...byKey.values()].sort((a, b) => a.localeCompare(b, 'ja'));
 }
 
 /**

@@ -513,8 +513,75 @@ select {
 }
 .row-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
+}
+/* 会社（ドメイン）ごとの区切り：1社1枚のカード。見出しの左に色の線を引き、区切りを目立たせる */
+.group {
+  position: relative;
+  margin-top: 28px;
+  overflow: hidden;
+}
+.group::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #ff7a3d, #8a5cff);
+}
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.group-head h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.group-head h2.unnamed {
+  color: var(--ink-faint);
+}
+/* 会社の手動追加：入力欄とボタンを横に並べる */
+.add-company {
+  display: flex;
+  gap: 10px;
+  max-width: 30em;
+  margin-top: 16px;
+}
+.add-company input {
+  flex: 1;
+  min-width: 0;
+}
+/* 一括保存は見出しの右端に置く */
+.group-head button {
+  align-self: center;
+  margin-left: auto;
+}
+.group-company > .data {
+  display: block;
+  padding-top: 10px;
+}
+/* 移動先を選ぶ欄は、ボタンと同じ高さにそろえる */
+select.small {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 0;
+  min-height: 30px;
+  font-size: 13px;
+}
+/* 会社名の登録欄は、連絡先と分けて、少し暗い面にまとめる */
+.group-company {
+  margin-top: 14px;
+  padding: 4px 16px 14px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.22);
+}
+.group-contacts {
+  margin-top: 8px;
 }
 
 /* ---------- 会社名検索のポップアップ ---------- */
