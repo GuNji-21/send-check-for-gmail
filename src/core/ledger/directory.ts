@@ -2,7 +2,7 @@
  * 台帳の閲覧・検索・編集（フェーズ2c）の、純粋な処理の部分。
  *
  * - 連絡先を会社ごとにまとめる（会社 → ドメイン → 人物）。台帳の画面の区切り（groupLedger）も同じ決まり
- * - 会社名・ドメイン・氏名などで検索する
+ * - 会社名・ドメイン・氏名・電話番号などで検索する
  * - 利用者による編集（氏名、会社名、部署・役職、電話番号）と削除を台帳に反映する
  *
  * 会社名は、次の順に決める。
@@ -14,10 +14,22 @@
  * やりとりの回数は、役割（To / Cc）の表示にだけ使い、回数そのものは画面に出さない。
  */
 
-import { companySearchKey, searchKey } from '../text/company';
+import { companySearchKey, phoneDigits, phoneQueryKey, searchKey } from '../text/company';
 import type { CcPairRecord, CompanyRecord, ContactRecord, LedgerStore } from './ledger';
 
-export { companySearchKey, searchKey };
+export { companySearchKey, phoneQueryKey, searchKey };
+
+/**
+ * 電話番号（固定・携帯）のどちらかが、電話番号の検索語（phoneQueryKey の値）を含むか。
+ * 検索語が電話番号らしくない（空文字）ときは一致としない
+ */
+export function phoneMatches(
+  phoneKey: string,
+  ...phones: readonly (string | undefined)[]
+): boolean {
+  if (phoneKey === '') return false;
+  return phones.some((phone) => phone !== undefined && phoneDigits(phone).includes(phoneKey));
+}
 
 /** 利用者が入力する項目の最大文字数 */
 export const MAX_FIELD_LENGTH = 100;
@@ -272,7 +284,8 @@ export function companyChoices(
 }
 
 /**
- * 会社名・別名・ドメイン・氏名・アドレス・部署で検索する。
+ * 会社名・別名・ドメイン・氏名・アドレス・部署・電話番号（固定・携帯）で検索する。
+ * 電話番号は、ハイフンや全角の違いを無視して、数字の並びで比べる（検索語が数字3桁以上の場合だけ）。
  * 会社（名前・別名・ドメイン）に一致した場合は、その会社の全員を返す。
  * 人物だけが一致した場合は、その会社の、一致した人物だけを返す。
  * 検索語が空の場合は、何も返さない。
@@ -284,6 +297,7 @@ export function searchDirectory(
   const key = searchKey(query);
   if (key === '') return [];
   const companyKey = companySearchKey(query);
+  const phoneKey = phoneQueryKey(query);
   const results: DirectoryCompany[] = [];
   for (const company of directory) {
     const companyMatches =
@@ -299,7 +313,8 @@ export function searchDirectory(
       (person) =>
         searchKey(person.name).includes(key) ||
         person.address.includes(key) ||
-        searchKey(person.department).includes(key),
+        searchKey(person.department).includes(key) ||
+        phoneMatches(phoneKey, person.phone, person.mobile),
     );
     if (people.length > 0) results.push({ ...company, people });
   }

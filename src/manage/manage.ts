@@ -24,6 +24,8 @@ import {
   companyNameOf,
   companySearchKey,
   groupLedger,
+  phoneMatches,
+  phoneQueryKey,
   searchKey,
 } from '../core/ledger/directory';
 import type { CompanyRecord, ContactRecord } from '../core/ledger/ledger';
@@ -428,8 +430,10 @@ function matches(
   companies: ReadonlyMap<string, CompanyRecord>,
   key: string,
   companyKey: string,
+  phoneKey: string,
 ): boolean {
   if (key === '') return true;
+  if (phoneMatches(phoneKey, contact.phone, contact.mobile)) return true;
   const company = companies.get(contact.companyKey);
   const names = [companyNameOf(contact, companies) ?? '', ...(company?.aliases ?? [])];
   return (
@@ -445,10 +449,11 @@ function render(): void {
   const query = byId<HTMLInputElement>('filter').value;
   const key = searchKey(query);
   const companyKey = companySearchKey(query);
+  const phoneKey = phoneQueryKey(query);
   const companies = new Map(snapshot.companies.map((company) => [company.companyKey, company]));
 
   const contacts = snapshot.contacts
-    .filter((contact) => matches(contact, companies, key, companyKey))
+    .filter((contact) => matches(contact, companies, key, companyKey, phoneKey))
     .sort((a, b) => b.lastAt.localeCompare(a.lastAt) || a.address.localeCompare(b.address));
   const shown = contacts.slice(0, MAX_ROWS);
 
