@@ -27,17 +27,21 @@
         <input id="filter" type="search" data-i18n-placeholder="manageFilter" />
       </div>
       <p id="summary" class="help" role="status" aria-live="polite"></p>
+      <p class="help" data-i18n="manageCompaniesHelp"></p>
 
-      <section class="card">
-        <h2 data-i18n="manageCompanies"></h2>
-        <p class="help" data-i18n="manageCompaniesHelp"></p>
-        <div id="companies"></div>
-      </section>
+      <!-- 会社を手動で追加する（フリーメールの相手や、まだ振り分けていない人の移動先） -->
+      <div class="add-company">
+        <input
+          id="newCompany"
+          type="text"
+          maxlength="100"
+          data-i18n-placeholder="manageNewCompany"
+        />
+        <button id="addCompany" type="button" data-i18n="manageAddCompany"></button>
+      </div>
 
-      <section class="card">
-        <h2 data-i18n="manageContacts"></h2>
-        <div id="contacts"></div>
-      </section>
+      <!-- 会社（ドメイン）ごとに1枚のカード。中身は manage.ts が入れる -->
+      <div id="groups"></div>
     </main>
     <script src="manage.js"></script>
   </body>

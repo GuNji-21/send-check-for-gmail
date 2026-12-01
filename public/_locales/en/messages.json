@@ -415,17 +415,69 @@
     "message": "Showing the $1 most recent of $2 records. Filter to see the others.",
     "description": "台帳の画面・会社名検索のポップアップの文言（manageTruncated）"
   },
-  "manageCompanies": {
-    "message": "Companies (domains)",
-    "description": "台帳の画面・会社名検索のポップアップの文言（manageCompanies）"
+  "manageFreemail": {
+    "message": "Free email and personal addresses",
+    "description": "台帳の画面で、フリーメールの相手をまとめる区切りの見出し"
+  },
+  "manageNoCompanyName": {
+    "message": "No company name yet",
+    "description": "台帳の画面で、会社名を付けていないドメインの区切りの見出し"
+  },
+  "manageSuggest": {
+    "message": "Use suggestions",
+    "description": "台帳の画面で、薄く表示している氏名・会社名の候補を入力欄に入れるボタン"
+  },
+  "manageSaveGroup": {
+    "message": "Save all for this company",
+    "description": "台帳の画面で、会社ごとの区切りの中で変更した項目をまとめて保存するボタン"
+  },
+  "manageSavedCount": {
+    "message": "Saved $1 item(s).",
+    "description": "台帳の画面で、まとめて保存したときの表示"
+  },
+  "manageMove": {
+    "message": "Move to another company…",
+    "description": "台帳の画面で、連絡先を別の会社の区切りへ移す選択欄の案内"
+  },
+  "manageMoveBack": {
+    "message": "Back to the domain's company",
+    "description": "台帳の画面で、その人だけの会社名を消して、ドメインの会社名に従わせる選択肢"
+  },
+  "manageMerge": {
+    "message": "Merge this domain into a company…",
+    "description": "台帳の画面で、ドメインの会社名を既存の会社名にする選択欄の案内"
+  },
+  "manageMoved": {
+    "message": "Moved to “$1”.",
+    "description": "台帳の画面で、連絡先またはドメインを別の会社に移したときの表示"
+  },
+  "manageNewCompany": {
+    "message": "Company name to add",
+    "description": "台帳の画面で、会社を手動で追加する入力欄の案内"
+  },
+  "manageAddCompany": {
+    "message": "Add company",
+    "description": "台帳の画面で、会社を手動で追加するボタン"
+  },
+  "manageCompanyAdded": {
+    "message": "Added “$1”. Choose it in “Move to another company…” on each contact.",
+    "description": "台帳の画面で、会社を手動で追加したときの表示"
+  },
+  "manageCompanyExists": {
+    "message": "“$1” already exists.",
+    "description": "台帳の画面で、追加しようとした会社がすでにあるときの表示"
+  },
+  "manageEmptyCompany": {
+    "message": "No contacts yet. Choose this company in “Move to another company…” on a contact, or “Merge this domain into a company…” on a domain, to move them here and save it. A company with no contacts disappears when you close this page.",
+    "description": "台帳の画面で、手動で追加した、連絡先のいない会社のカードの説明"
+  },
+  "manageSuggested": {
+    "message": "Suggestions filled in. Check them, then press Save.",
+    "description": "台帳の画面で、候補を入力欄に入れたときの表示"
   },
   "manageCompaniesHelp": {
     "message": "Give a domain a company name to show it in the confirmation dialog and in search. Domains with the same company name are grouped as one company.",
     "description": "台帳の画面・会社名検索のポップアップの文言（manageCompaniesHelp）"
-  },
-  "manageContacts": {
-    "message": "Contacts",
-    "description": "台帳の画面・会社名検索のポップアップの文言（manageContacts）"
   },
   "manageCompanyName": {
     "message": "Company name",

@@ -415,17 +415,69 @@
     "message": "$2件のうち、最近の$1件を表示しています。絞り込むと、ほかの記録も表示できます。",
     "description": "台帳の画面・会社名検索のポップアップの文言（manageTruncated）"
   },
-  "manageCompanies": {
-    "message": "会社（ドメイン）",
-    "description": "台帳の画面・会社名検索のポップアップの文言（manageCompanies）"
+  "manageFreemail": {
+    "message": "フリーメール・個人のアドレス",
+    "description": "台帳の画面で、フリーメールの相手をまとめる区切りの見出し"
+  },
+  "manageNoCompanyName": {
+    "message": "会社名が未登録",
+    "description": "台帳の画面で、会社名を付けていないドメインの区切りの見出し"
+  },
+  "manageSuggest": {
+    "message": "候補を反映",
+    "description": "台帳の画面で、薄く表示している氏名・会社名の候補を入力欄に入れるボタン"
+  },
+  "manageSaveGroup": {
+    "message": "この会社をまとめて保存",
+    "description": "台帳の画面で、会社ごとの区切りの中で変更した項目をまとめて保存するボタン"
+  },
+  "manageSavedCount": {
+    "message": "$1件を保存しました。",
+    "description": "台帳の画面で、まとめて保存したときの表示"
+  },
+  "manageMove": {
+    "message": "別の会社へ移動…",
+    "description": "台帳の画面で、連絡先を別の会社の区切りへ移す選択欄の案内"
+  },
+  "manageMoveBack": {
+    "message": "ドメインの会社に戻す",
+    "description": "台帳の画面で、その人だけの会社名を消して、ドメインの会社名に従わせる選択肢"
+  },
+  "manageMerge": {
+    "message": "このドメインを既存の会社にまとめる…",
+    "description": "台帳の画面で、ドメインの会社名を既存の会社名にする選択欄の案内"
+  },
+  "manageMoved": {
+    "message": "「$1」に移動しました。",
+    "description": "台帳の画面で、連絡先またはドメインを別の会社に移したときの表示"
+  },
+  "manageNewCompany": {
+    "message": "追加する会社名",
+    "description": "台帳の画面で、会社を手動で追加する入力欄の案内"
+  },
+  "manageAddCompany": {
+    "message": "会社を追加",
+    "description": "台帳の画面で、会社を手動で追加するボタン"
+  },
+  "manageCompanyAdded": {
+    "message": "「$1」を追加しました。各行の「別の会社へ移動…」で、この会社を選んでください。",
+    "description": "台帳の画面で、会社を手動で追加したときの表示"
+  },
+  "manageCompanyExists": {
+    "message": "「$1」はすでにあります。",
+    "description": "台帳の画面で、追加しようとした会社がすでにあるときの表示"
+  },
+  "manageEmptyCompany": {
+    "message": "まだ連絡先がいません。各行の「別の会社へ移動…」か、ドメインの「このドメインを既存の会社にまとめる…」でこの会社を選ぶと、ここに移って保存されます。連絡先のいない会社は、この画面を閉じると消えます。",
+    "description": "台帳の画面で、手動で追加した、連絡先のいない会社のカードの説明"
+  },
+  "manageSuggested": {
+    "message": "候補を入れました。内容を確かめてから「保存」を押してください。",
+    "description": "台帳の画面で、候補を入力欄に入れたときの表示"
   },
   "manageCompaniesHelp": {
     "message": "ドメインに会社名を付けると、確認ダイアログと検索で会社名が表示されます。同じ会社名を付けたドメインは、1つの会社としてまとめます。",
     "description": "台帳の画面・会社名検索のポップアップの文言（manageCompaniesHelp）"
-  },
-  "manageContacts": {
-    "message": "連絡先",
-    "description": "台帳の画面・会社名検索のポップアップの文言（manageContacts）"
   },
   "manageCompanyName": {
     "message": "会社名",
